@@ -40,6 +40,8 @@
             AssertIdentical(expected: NewArray(1, 2, 3), actual: result);
             var value = Global.MyParlotJsoncParser.ParseValue(@"123");
             Assert.AreEqual(expected: 123m, actual: value);
+            value = Global.MyParlotJsoncParser.ParseValue(@"null");
+            Assert.IsNull(value);
             // TestContextから現在のメソッド名を取得
             //var methodName = TestContext.CurrentContext.Test.MethodName;
             //AssertIdentical(expected: 333, actual: ParlotJsoncParser.Add2(111, 222));

@@ -97,7 +97,9 @@ public static class MyParlotJsoncParser
             .Eof();
 #else
         // 7. エントリポイント
-        Jsonc = OneOf(jsonValue);
+        Jsonc = jsonValue
+            .AndSkip(CommentAndWhiteSpace)
+            .Eof();
         // 「JSON値 + 任意のカンマ（0個以上）」の繰り返しとすることで、
         // 空白・コメント区切り、カンマ区切り、末尾カンマ、それらの混在をすべて許容する
         JsoncList = ZeroOrMany(jsonValue.AndSkip(ZeroOrOne(comma)))
@@ -113,7 +115,7 @@ public static class MyParlotJsoncParser
             WhiteSpaceParser = CommentAndWhiteSpace
         };
 
-        if (Jsonc.TryParse(context, out var result) && result is not null)
+        if (Jsonc.TryParse(context, out var result))
         {
             return result;
         }
