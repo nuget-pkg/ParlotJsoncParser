@@ -5,7 +5,7 @@
     <LangVersion>latest</LangVersion>
     <!--<TargetFrameworks>netstandard2.0;net462;net8.0</TargetFrameworks>-->
     <TargetFrameworks>net462;net8.0</TargetFrameworks>
-    <Version>2026.0404.1137.19</Version>
+    <Version>2026.1203.0131.39</Version>
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <WarningsAsErrors>nullable</WarningsAsErrors>
@@ -54,6 +54,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Parlot" Version="2.5.1" />
+    <PackageReference Include="CommonJsonInterface" Version="2026.401.46.46" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
     <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
