@@ -30,12 +30,12 @@ class Program1
 
         try
         {
-            var results = ParlotJsoncParser.Parse(multiJsoncText);
+            var results = MyParlotJsoncParser.ParseSequence(multiJsoncText);
 
-            Console.WriteLine($"--- パース成功 (検出数: {results.Length}個) ---");
+            Console.WriteLine($"--- パース成功 (検出数: {results.Count}個) ---");
             Echo(results); // EasyObjectのEchoで内容を表示
 
-            for (int i = 0; i < results.Length; i++)
+            for (int i = 0; i < results.Count; i++)
             {
                 Console.WriteLine($"\n[インデックス {i}] 型: {results[i]?.GetType().Name}");
 
@@ -52,8 +52,8 @@ class Program1
             }
 
             // 空白だけのパーステスト（0個のリストとして安全にパースされるか）
-            var emptyResult = ParlotJsoncParser.Parse("   // コメントのみの空ファイル   ");
-            Console.WriteLine($"\n空ファイルのパース結果: {emptyResult.Length}個の要素");
+            var emptyResult = MyParlotJsoncParser.ParseSequence("   // コメントのみの空ファイル   ");
+            Console.WriteLine($"\n空ファイルのパース結果: {emptyResult.Count}個の要素");
         }
         catch (Exception ex)
         {
