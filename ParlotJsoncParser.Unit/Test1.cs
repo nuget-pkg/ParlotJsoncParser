@@ -31,16 +31,16 @@
             //Echo(eo.ToJson(), "▶eo.ToJson()");
             // "hello\u30EF\u30FC\u30EB\u30C9"
             //var result = Global.MyParlotJsoncParser.Parse(@"[""hello\u30EF\u30FC\u30EB\u30C9""]");
-            var result = Global.MyParlotJsoncParser.ParseSequence(@"""hello\u30EF\u30FC\u30EB\u30C9""");
+            var result = Global.ParlotJsoncParser.ParseJsonSequence(@"""hello\u30EF\u30FC\u30EB\u30C9""");
             Echo(result, "▶result");
             Assert.AreEqual(expected: "helloワールド", actual: result[0]);
             AssertIdentical(expected: FromJson(@"[""helloワールド""]"), actual: result);
             AssertIdentical(expected: NewArray("helloワールド"), actual: result);
-            result = Global.MyParlotJsoncParser.ParseSequence(@"1,2,3");
+            result = Global.ParlotJsoncParser.ParseJsonSequence(@"1,2,3");
             AssertIdentical(expected: NewArray(1, 2, 3), actual: result);
-            var value = Global.MyParlotJsoncParser.ParseValue(@"123");
+            var value = Global.ParlotJsoncParser.ParseJson(@"123");
             Assert.AreEqual(expected: 123m, actual: value);
-            value = Global.MyParlotJsoncParser.ParseValue(@"null");
+            value = Global.ParlotJsoncParser.ParseJson(@"null");
             Assert.IsNull(value);
             // TestContextから現在のメソッド名を取得
             //var methodName = TestContext.CurrentContext.Test.MethodName;

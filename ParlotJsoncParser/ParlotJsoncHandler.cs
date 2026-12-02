@@ -7,10 +7,10 @@ public class ParlotJsonHandler : IParseJson
     }
     public object? ParseJson(string json)
     {
-        return Global.MyParlotJsoncParser.ParseValue(json);
+        return Global.ParlotJsoncParser.ParseJson(json);
     }
     public object?[] ParseJsonSequence(string jsonSequenceString)
     {
-        return Global.MyParlotJsoncParser.ParseSequence(jsonSequenceString);
+        return Global.ParlotJsoncParser.ParseJsonSequence(jsonSequenceString);
     }
 }

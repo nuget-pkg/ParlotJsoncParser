@@ -6,13 +6,13 @@ using System.Collections.Generic;
 using System.Globalization;
 using static Parlot.Fluent.Parsers;
 
-public static class MyParlotJsoncParser
+public static class ParlotJsoncParser
 {
     private static readonly Parser<object?> Jsonc;
     private static readonly Parser<IReadOnlyList<object?>> JsoncList;
     private static readonly Parser<TextSpan> CommentAndWhiteSpace;
 
-    static MyParlotJsoncParser()
+    static ParlotJsoncParser()
     {
         // 空白・改行・単一行コメント(//)・複数行コメント(/* */)をまとめてスキップするパーサ
         CommentAndWhiteSpace = Capture(
@@ -108,7 +108,7 @@ public static class MyParlotJsoncParser
 #endif
     }
 
-    public static object? ParseValue(string input)
+    public static object? ParseJson(string input)
     {
         var context = new ParseContext(new Scanner(input))
         {
@@ -121,7 +121,7 @@ public static class MyParlotJsoncParser
         }
         throw new ParseException($"JSONC 値のパースに失敗しました。(位置: {context.Scanner.Cursor.Position})");
     }
-    public static object?[] ParseSequence(string input)
+    public static object?[] ParseJsonSequence(string input)
     {
         var context = new ParseContext(new Scanner(input))
         {
