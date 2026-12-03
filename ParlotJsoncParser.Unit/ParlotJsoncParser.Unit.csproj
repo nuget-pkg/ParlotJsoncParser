@@ -9,7 +9,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-	  <PackageReference Include="EasyObject" Version="2026.1202.2132.30" />
+	  <PackageReference Include="EasyObject" Version="2026.1203.2054.51" />
 	</ItemGroup>
 
 	<ItemGroup>
