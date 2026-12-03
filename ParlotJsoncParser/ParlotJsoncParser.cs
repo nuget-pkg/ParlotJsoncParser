@@ -121,7 +121,7 @@ public static class ParlotJsoncParser
         {
             return result;
         }
-        throw new ParseException($"JSONC 値のパースに失敗しました。(位置: {context.Scanner.Cursor.Position})");
+        throw new ParseException($"Failed to parse JSONC value (at: {context.Scanner.Cursor.Position})");
     }
 
     public static object?[] ParseJsonSequence(string input)
@@ -136,6 +136,6 @@ public static class ParlotJsoncParser
             var list = new List<object?>(result);
             return list.ToArray();
         }
-        throw new ParseException($"JSONC リストのパースに失敗しました。(位置: {context.Scanner.Cursor.Position})");
+        throw new ParseException($"Failed to parse JSONC list (at: {context.Scanner.Cursor.Position})");
     }
 }
