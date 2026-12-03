@@ -30,25 +30,19 @@
             //EasyObject eo = "helloワールド";
             //Echo(eo.ToJson(), "▶eo.ToJson()");
             // "hello\u30EF\u30FC\u30EB\u30C9"
-            //var result = Global.MyParlotJsoncParser.Parse(@"[""hello\u30EF\u30FC\u30EB\u30C9""]");
             var result = Global.ParlotJsoncParser.ParseJsonSequence(@"""hello\u30EF\u30FC\u30EB\u30C9""");
             Echo(result, "▶result");
             Assert.AreEqual(expected: "helloワールド", actual: result[0]);
             AssertIdentical(expected: FromJson(@"[""helloワールド""]"), actual: result);
             AssertIdentical(expected: NewArray("helloワールド"), actual: result);
-            result = Global.ParlotJsoncParser.ParseJsonSequence(@"1,2,3");
+            result = Global.ParlotJsoncParser.ParseJsonSequence(@"1,2 , 3");
             AssertIdentical(expected: NewArray(1, 2, 3), actual: result);
             var value = Global.ParlotJsoncParser.ParseJson(@"123");
             Assert.AreEqual(expected: 123m, actual: value);
             value = Global.ParlotJsoncParser.ParseJson(@"null");
             Assert.IsNull(value);
-            // TestContextから現在のメソッド名を取得
-            //var methodName = TestContext.CurrentContext.Test.MethodName;
-            //AssertIdentical(expected: 333, actual: ParlotJsoncParser.Add2(111, 222));
-            //Echo($"▶passed -01", title: GeminiSuperFullName(this));
             Pass(GeminiSuperFullName(this));
             AssertIdentical(expected: new object[] { 11, 22, 33 }, actual: NewArray(11, 22, 33));
-            //Echo($"▶passed-02", title: GeminiSuperFullName(this));
             Pass(GeminiSuperFullName(this));
             var data1 = new Dictionary<string, object?> {
             { "Apple", 1 },
@@ -59,7 +53,6 @@
             Echo(data1, "▶data1");
             Echo(data2, "▶data2");
             AssertIdentical(expected: data1, actual: data2);
-            //Echo($"▶passed-03", title: GeminiSuperFullName(this));
             Pass(GeminiSuperFullName(this));
         }
     }
