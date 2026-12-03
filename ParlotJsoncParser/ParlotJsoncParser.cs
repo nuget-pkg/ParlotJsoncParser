@@ -53,12 +53,15 @@ public static class ParlotJsoncParser
 
         var comma = Terms.Char(',');
 
-        // 4. 配列（末尾カンマ許容）
+        // 4. 配列（空配列 [] および末尾カンマ許容）
         var jsonArray = Terms.Char('[')
-            .SkipAnd(Separated(comma, jsonValue))
-            .AndSkip(ZeroOrOne(comma))
+            .SkipAnd(
+                ZeroOrOne(
+                    Separated(comma, jsonValue).AndSkip(ZeroOrOne(comma))
+                )
+            )
             .AndSkip(Terms.Char(']'))
-            .Then<object?>(x => x);
+            .Then<object?>(x => x.Count > 0 ? x[0] : System.Array.Empty<object?>());
 
         // 5. オブジェクトのキー（クオートあり文字列、またはクオートなし識別子）
         var jsonKey = OneOf(
@@ -66,22 +69,28 @@ public static class ParlotJsoncParser
             Terms.Identifier().Then(span => span.ToString())
         );
 
-        // 6. オブジェクトのプロパティと本体（末尾カンマ許容）
+        // 6. オブジェクトのプロパティと本体（空オブジェクト {} および末尾カンマ許容）
         var jsonProperty = jsonKey
             .AndSkip(Terms.Char(':'))
             .And(jsonValue)
             .Then(x => new KeyValuePair<string, object?>(x.Item1, x.Item2));
 
         var jsonObject = Terms.Char('{')
-            .SkipAnd(Separated(comma, jsonProperty))
-            .AndSkip(ZeroOrOne(comma))
+            .SkipAnd(
+                ZeroOrOne(
+                    Separated(comma, jsonProperty).AndSkip(ZeroOrOne(comma))
+                )
+            )
             .AndSkip(Terms.Char('}'))
-            .Then<object?>(properties =>
+            .Then<object?>(groups =>
             {
                 var dict = new Dictionary<string, object?>();
-                foreach (var prop in properties)
+                if (groups.Count > 0)
                 {
-                    dict[prop.Key] = prop.Value;
+                    foreach (var prop in groups[0])
+                    {
+                        dict[prop.Key] = prop.Value;
+                    }
                 }
                 return dict;
             });
@@ -89,23 +98,16 @@ public static class ParlotJsoncParser
         // 再帰のバインド
         jsonValue.Parser = OneOf(jsonString, jsonNumber, jsonObject, jsonArray, jsonTrue, jsonFalse, jsonNull);
 
-#if false
-        // 7. エントリポイント（0個以上の JSONC ブロック + ファイル末尾の空白・コメントを消費して Eof）
-        var singleJsonc = OneOf(jsonObject, jsonArray);
-        JsoncList = ZeroOrMany(singleJsonc)
-            .AndSkip(CommentAndWhiteSpace)
-            .Eof();
-#else
         // 7. エントリポイント
         Jsonc = jsonValue
             .AndSkip(CommentAndWhiteSpace)
             .Eof();
-        // 「JSON値 + 任意のカンマ（0個以上）」の繰り返しとすることで、
+
+        // 「JSON値 + 任意のカンマ（0個または1個）」の繰り返しとすることで、
         // 空白・コメント区切り、カンマ区切り、末尾カンマ、それらの混在をすべて許容する
         JsoncList = ZeroOrMany(jsonValue.AndSkip(ZeroOrOne(comma)))
             .AndSkip(CommentAndWhiteSpace)
             .Eof();
-#endif
     }
 
     public static object? ParseJson(string input)
@@ -121,6 +123,7 @@ public static class ParlotJsoncParser
         }
         throw new ParseException($"JSONC 値のパースに失敗しました。(位置: {context.Scanner.Cursor.Position})");
     }
+
     public static object?[] ParseJsonSequence(string input)
     {
         var context = new ParseContext(new Scanner(input))

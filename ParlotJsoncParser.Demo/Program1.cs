@@ -26,6 +26,10 @@ class Program1
 
         // 3つ目は配列リテラル
         [ ""extra_item1"", ""extra_item2"" ]
+
+        []
+
+        {}
         ";
 
         try
@@ -41,7 +45,7 @@ class Program1
 
                 if (results[i] is Dictionary<string, object?> dict)
                 {
-                    Console.WriteLine($"  ID: {dict["id"]}");
+                    //Console.WriteLine($"  ID: {dict["id"]}");
                     if (dict.ContainsKey("name")) Console.WriteLine($"  Name: {dict["name"]}");
                 }
                 else if (results[i] is List<object?> list)
@@ -54,6 +58,9 @@ class Program1
             // 空白だけのパーステスト（0個のリストとして安全にパースされるか）
             var emptyResult = ParlotJsoncParser.ParseJsonSequence("   // コメントのみの空ファイル   ");
             Console.WriteLine($"\n空ファイルのパース結果: {emptyResult.Length}個の要素");
+            //EasyObject.JsonParser = new Global.ParlotJsonHandler();
+            //EasyObject eo = FromFile("assets/flat3.json");
+            //Echo(eo, "assets/flat3.json");
         }
         catch (Exception ex)
         {
