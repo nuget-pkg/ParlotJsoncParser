@@ -26,6 +26,9 @@ public sealed class Test1
         Assert.AreEqual(expected: 123m, actual: value);
         value = Global.ParlotJsoncParser.ParseJson(@"null");
         Assert.IsNull(value);
+        value = Global.ParlotJsoncParser.ParseJson(@"[1,2 , 3]");
+        Echo(value, "▶value");
+        Assert.AreEqual(expected: "[1,2,3]", actual: ObjectToJson(value));
         Pass(GeminiSuperFullName(this));
         AssertIdentical(expected: new object[] { 11, 22, 33 }, actual: NewArray(11, 22, 33));
         Pass(GeminiSuperFullName(this));
