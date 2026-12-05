@@ -30,9 +30,6 @@
     <Reference Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="EasyObject" Version="2026.1203.2054.51" />
-  </ItemGroup>
-  <ItemGroup>
     <ProjectReference Include="..\ParlotJsoncParser\ParlotJsoncParser.csproj" />
   </ItemGroup>
   <ItemGroup>
@@ -41,5 +38,8 @@
       <TargetPath>assets\%(RecursiveDir)\%(Filename)%(Extension)</TargetPath>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CoreObject" Version="2026.1205.1418.36" />
   </ItemGroup>
 </Project>

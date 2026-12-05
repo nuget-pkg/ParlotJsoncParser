@@ -1,7 +1,7 @@
 namespace Global.Demo;
 using System;
 using System.Collections.Generic;
-using static Global.EasyObject;
+using static Core.CoreObject;
 
 class Program1
 {
@@ -58,8 +58,8 @@ class Program1
             // 空白だけのパーステスト（0個のリストとして安全にパースされるか）
             var emptyResult = ParlotJsoncParser.ParseJsonSequence("   // コメントのみの空ファイル   ");
             Console.WriteLine($"\n空ファイルのパース結果: {emptyResult.Length}個の要素");
-            EasyObject.JsonParser = new Global.ParlotJsonHandler();
-            EasyObject eo = FromFile("assets/flat3.json");
+            Core.CoreObject.JsonParser = new Global.ParlotJsonHandler();
+            Core.CoreObject eo = FromFile("assets/flat3.json");
             Echo(eo, "assets/flat3.json", maxCount: 2);
         }
         catch (Exception ex)
