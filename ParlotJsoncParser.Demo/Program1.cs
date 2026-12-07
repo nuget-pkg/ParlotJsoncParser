@@ -61,6 +61,11 @@ class Program1
             Core.CoreObject.JsonParser = new Global.ParlotJsonHandler();
             Core.CoreObject eo = FromFile("assets/flat3.json");
             Echo(eo, "assets/flat3.json", maxCount: 2);
+
+            var result = ParlotJsoncParser.ParseJson(@"{ ""id"": 3, ""name"": ""Block C"" }");
+            Echo(FullName(result), "単一オブジェクトのパース結果");
+            result = ParlotJsoncParser.ParseJson(@"[ ""id"", 3, ""name"", ""Block C"" ]");
+            Echo(FullName(result), "単一オブジェクトのパース結果");
         }
         catch (Exception ex)
         {

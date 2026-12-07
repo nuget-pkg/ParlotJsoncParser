@@ -53,7 +53,7 @@ public static class ParlotJsoncParser
 
         var comma = Terms.Char(',');
 
-        // 4. 配列（空配列 [] および末尾カンマ許容）
+        // 4. 配列（空配列 [] および末尾カンマ許容、常に List<object?> を返す）
         var jsonArray = Terms.Char('[')
             .SkipAnd(
                 ZeroOrOne(
@@ -61,8 +61,8 @@ public static class ParlotJsoncParser
                 )
             )
             .AndSkip(Terms.Char(']'))
-            .Then<object?>(x => x.Count > 0 ? x[0] : System.Array.Empty<object?>());
-
+            .Then<object?>(x => x.Count > 0 ? new List<object?>(x[0]) : new List<object?>());
+        
         // 5. オブジェクトのキー（クオートあり文字列、またはクオートなし識別子）
         var jsonKey = OneOf(
             jsonString,
