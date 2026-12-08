@@ -28,5 +28,10 @@ public sealed class Test1
         value = Global.ParlotJsoncParser.ParseJson(@"[1,2 , 3]");
         Echo(value, "▶value");
         Assert.AreEqual(expected: "[1,2,3]", actual: ObjectToJson(value));
+        Assert.AreEqual(expected: "System.Collections.Generic.List", actual: FullName(value));
+        value = Global.ParlotJsoncParser.ParseJson(@"{""a"":11, b:22}");
+        Echo(value, "▶value");
+        Assert.AreEqual(expected: @"{""a"":11,""b"":22}", actual: ObjectToJson(value));
+        Assert.AreEqual(expected: "System.Collections.Generic.Dictionary", actual: FullName(value));
     }
 }
