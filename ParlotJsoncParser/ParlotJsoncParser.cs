@@ -4,6 +4,7 @@ using Parlot;
 using Parlot.Fluent;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using static Parlot.Fluent.Parsers;
 
 public static class ParlotJsoncParser
@@ -133,8 +134,9 @@ public static class ParlotJsoncParser
 
         if (JsoncList.TryParse(context, out var result) && result is not null)
         {
-            var list = new List<object?>(result);
-            return list.ToArray();
+            //var list = new List<object?>(result);
+            //return list.ToArray();
+            return result.ToArray();
         }
         throw new ParseException($"Failed to parse JSONC list (at: {context.Scanner.Cursor.Position})");
     }
