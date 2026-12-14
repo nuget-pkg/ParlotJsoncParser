@@ -23,5 +23,8 @@ public sealed class Test2
         eo = FromJson("[0x1A]");
         Echo(eo, "▶eo");
         Assert.AreEqual(actual: ObjectToJson(eo), expected: "[26]");
+        eo = FromJson("[0x1a]");
+        Echo(eo, "▶eo");
+        Assert.AreEqual(actual: ObjectToJson(eo), expected: "[26]");
     }
 }
