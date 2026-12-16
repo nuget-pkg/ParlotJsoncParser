@@ -33,9 +33,10 @@ public static class ParlotJsoncParser
             Terms.String(StringLiteralQuotes.Single)
         ).Then(span => span.ToString());
 
-        // 2. 16進数リテラル（符号 - / + 対応）
-        var hexSign = ZeroOrOne(Terms.Char('-').Or(Terms.Char('+')));
-        var hexNumber = hexSign
+        // 2. 16進数・2進数リテラル（符号 - / + 対応）
+        var numberSign = ZeroOrOne(Terms.Char('-').Or(Terms.Char('+')));
+
+        var hexNumber = numberSign
             .AndSkip(Literals.Text("0x", caseInsensitive: true))
             .And(Literals.Pattern(c => Character.IsHexDigit(c)))
             .Then<object?>(x =>
@@ -49,9 +50,23 @@ public static class ParlotJsoncParser
                 return val;
             });
 
+        var binNumber = numberSign
+            .AndSkip(Literals.Text("0b", caseInsensitive: true))
+            .And(Literals.Pattern(c => c == '0' || c == '1'))
+            .Then<object?>(x =>
+            {
+                var (signs, binSpan) = x;
+                decimal val = BinToDecimalInteger(binSpan.ToString());
+                if (signs.Count > 0 && signs[0] == '-')
+                {
+                    val = -val;
+                }
+                return val;
+            });
+
         // 3. 10進数（decimal）およびリテラル値
         var decimalNumber = Terms.Decimal().Then<object?>(x => x);
-        var jsonNumber = OneOf(hexNumber, decimalNumber);
+        var jsonNumber = OneOf(binNumber, hexNumber, decimalNumber);
 
         var jsonTrue = Terms.Text("true").Then<object?>(_ => true);
         var jsonFalse = Terms.Text("false").Then<object?>(_ => false);
@@ -71,7 +86,7 @@ public static class ParlotJsoncParser
             )
             .AndSkip(Terms.Char(']'))
             .Then<object?>(x => x.Count > 0 ? new List<object?>(x[0]) : new List<object?>());
-        
+
         // 5. オブジェクトのキー（クオートあり文字列、またはクオートなし識別子）
         var jsonKey = OneOf(
             jsonString,
@@ -142,12 +157,11 @@ public static class ParlotJsoncParser
 
         if (JsoncList.TryParse(context, out var result) && result is not null)
         {
-            //var list = new List<object?>(result);
-            //return list.ToArray();
             return result.ToArray();
         }
         throw new ParseException($"Failed to parse JSONC list (at: {context.Scanner.Cursor.Position})");
     }
+
     static string DecimalIntegerToHex(decimal value)
     {
         Span<int> bits = decimal.GetBits(value);
@@ -156,12 +170,11 @@ public static class ParlotJsoncParser
         uint lo = (uint)bits[0];
         return $"{hi:x8}{mid:x8}{lo:x8}";
     }
+
     static decimal HexToDecimalInteger(string hex)
     {
-        //return decimal.Parse(hex, NumberStyles.HexNumber, CultureInfo.InvariantCulture);
         decimal result = 0;
-        var chars = hex.ToCharArray();
-        foreach(var c in chars)
+        foreach (var c in hex)
         {
             if (!Uri.IsHexDigit(c))
             {
@@ -169,6 +182,21 @@ public static class ParlotJsoncParser
             }
             result *= 16;
             result += Uri.FromHex(c);
+        }
+        return result;
+    }
+
+    static decimal BinToDecimalInteger(string bin)
+    {
+        decimal result = 0;
+        foreach (var c in bin)
+        {
+            if (c != '0' && c != '1')
+            {
+                throw new FormatException($"Invalid binary digit: {c}");
+            }
+            result *= 2;
+            result += c - '0';
         }
         return result;
     }
