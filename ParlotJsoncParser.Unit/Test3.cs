@@ -1,0 +1,41 @@
+﻿using Global;
+using Microsoft.Testing.Platform.Extensions.Messages;
+using System.Runtime.CompilerServices;
+using static Core.CoreObject;
+
+[TestClass]
+public sealed class Test3
+{
+    static Test3()
+    {
+        Core.CoreObject.JsonParser = new ParlotJsonHandler();
+    }
+    private static string GeminiSuperFullName(object obj, [CallerMemberName] string methodName = "")
+    {
+        // 引数を省略しても、コンパイラが自動的に呼び出し元のメソッド名を入れます
+        return $"#⁅✨{methodName}()✨⁆(CLASS:🌐⁅{obj.GetType().FullName}⁆🌐)";
+    }
+    [TestMethod]
+    public void TestMethod1()
+    {
+        Echo(decimal.MaxValue, "▶decimal.MaxValue");
+        //✅❝𝑪𝒉𝒆𝒄𝒌：▶decimal.MaxValue❞✅: 79228162514264337593543950335
+        Echo(decimal.MinValue, "▶decimal.MinValue");
+        //✅❝𝑪𝒉𝒆𝒄𝒌：▶decimal.MinValue❞✅: -79228162514264337593543950335
+        Core.CoreObject eo = FromJson("0xFFFFFFFF");
+        Echo(eo, "▶eo");
+        Assert.AreEqual(actual: ObjectToJson(eo), expected: "4294967295");
+        eo = FromJson("0xFFFFFFFFFF");
+        Echo(eo, "▶eo");
+        Assert.AreEqual(actual: ObjectToJson(eo), expected: "1099511627775");
+        eo = FromJson("0xFFFFFFFFFFFFFFFFFFFFFFFF");
+        Echo(eo, "▶eo");
+        Assert.AreEqual(actual: ObjectToJson(eo), expected: "79228162514264337593543950335");
+        eo = FromJson("-0xFFFFFFFFFF");
+        Echo(eo, "▶eo");
+        Assert.AreEqual(actual: ObjectToJson(eo), expected: "-1099511627775");
+        eo = FromJson("-0xFFFFFFFFFFFFFFFFFFFFFFFF");
+        Echo(eo, "▶eo");
+        Assert.AreEqual(actual: ObjectToJson(eo), expected: "-79228162514264337593543950335");
+    }
+}

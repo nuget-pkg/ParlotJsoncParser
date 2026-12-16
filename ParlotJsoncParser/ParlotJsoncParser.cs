@@ -2,6 +2,7 @@
 
 using Parlot;
 using Parlot.Fluent;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -32,13 +33,20 @@ public static class ParlotJsoncParser
             Terms.String(StringLiteralQuotes.Single)
         ).Then(span => span.ToString());
 
-        // 2. 16進数リテラル
-        var hexNumber = Terms.Text("0x", caseInsensitive: true)
-            .SkipAnd(Literals.Pattern(c => Character.IsHexDigit(c)))
-            .Then<object?>(hexSpan =>
+        // 2. 16進数リテラル（符号 - / + 対応）
+        var hexSign = ZeroOrOne(Terms.Char('-').Or(Terms.Char('+')));
+        var hexNumber = hexSign
+            .AndSkip(Literals.Text("0x", caseInsensitive: true))
+            .And(Literals.Pattern(c => Character.IsHexDigit(c)))
+            .Then<object?>(x =>
             {
-                long val = long.Parse(hexSpan.ToString(), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
-                return (decimal)val;
+                var (signs, hexSpan) = x;
+                decimal val = HexToDecimalInteger(hexSpan.ToString());
+                if (signs.Count > 0 && signs[0] == '-')
+                {
+                    val = -val;
+                }
+                return val;
             });
 
         // 3. 10進数（decimal）およびリテラル値
@@ -139,5 +147,29 @@ public static class ParlotJsoncParser
             return result.ToArray();
         }
         throw new ParseException($"Failed to parse JSONC list (at: {context.Scanner.Cursor.Position})");
+    }
+    static string DecimalIntegerToHex(decimal value)
+    {
+        Span<int> bits = decimal.GetBits(value);
+        uint hi = (uint)bits[2];
+        uint mid = (uint)bits[1];
+        uint lo = (uint)bits[0];
+        return $"{hi:x8}{mid:x8}{lo:x8}";
+    }
+    static decimal HexToDecimalInteger(string hex)
+    {
+        //return decimal.Parse(hex, NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+        decimal result = 0;
+        var chars = hex.ToCharArray();
+        foreach(var c in chars)
+        {
+            if (!Uri.IsHexDigit(c))
+            {
+                throw new FormatException($"Invalid hex digit: {c}");
+            }
+            result *= 16;
+            result += Uri.FromHex(c);
+        }
+        return result;
     }
 }
