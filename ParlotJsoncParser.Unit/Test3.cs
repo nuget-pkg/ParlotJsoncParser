@@ -22,7 +22,7 @@ public sealed class Test3
         //✅❝𝑪𝒉𝒆𝒄𝒌：▶decimal.MaxValue❞✅: 79228162514264337593543950335
         Echo(decimal.MinValue, "▶decimal.MinValue");
         //✅❝𝑪𝒉𝒆𝒄𝒌：▶decimal.MinValue❞✅: -79228162514264337593543950335
-        Core.CoreObject eo = FromJson("0xFFFFFFFF");
+        Core.CoreObject eo = FromJson("0xffffffff");
         Echo(eo, "▶eo");
         Assert.AreEqual(actual: ObjectToJson(eo), expected: "4294967295");
         eo = FromJson("0XFFFFFFFFFF");
