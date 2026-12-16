@@ -47,5 +47,14 @@ public sealed class Test3
         eo = FromJson("-0B101");
         Echo(eo, "▶eo");
         Assert.AreEqual(actual: ObjectToJson(eo), expected: "-5");
+        string json = "";
+        for (int i = 0; i < 24; i++)
+        {
+            json += "1111";
+        }
+        json = "0b" + json;
+        eo = FromJson(json);
+        Echo(eo, "▶eo");
+        Assert.AreEqual(actual: ObjectToJson(eo), expected: "79228162514264337593543950335");
     }
 }
