@@ -25,13 +25,13 @@ public sealed class Test3
         Core.CoreObject eo = FromJson("0xFFFFFFFF");
         Echo(eo, "▶eo");
         Assert.AreEqual(actual: ObjectToJson(eo), expected: "4294967295");
-        eo = FromJson("0xFFFFFFFFFF");
+        eo = FromJson("0XFFFFFFFFFF");
         Echo(eo, "▶eo");
         Assert.AreEqual(actual: ObjectToJson(eo), expected: "1099511627775");
         eo = FromJson("0xFFFFFFFFFFFFFFFFFFFFFFFF");
         Echo(eo, "▶eo");
         Assert.AreEqual(actual: ObjectToJson(eo), expected: "79228162514264337593543950335");
-        eo = FromJson("-0xFFFFFFFFFF");
+        eo = FromJson("-0XFFFFFFFFFF");
         Echo(eo, "▶eo");
         Assert.AreEqual(actual: ObjectToJson(eo), expected: "-1099511627775");
         eo = FromJson("-0xFFFFFFFFFFFFFFFFFFFFFFFF");
@@ -44,7 +44,7 @@ public sealed class Test3
         Core.CoreObject eo = FromJson("0b101");
         Echo(eo, "▶eo");
         Assert.AreEqual(actual: ObjectToJson(eo), expected: "5");
-        eo = FromJson("-0b101");
+        eo = FromJson("-0B101");
         Echo(eo, "▶eo");
         Assert.AreEqual(actual: ObjectToJson(eo), expected: "-5");
     }
