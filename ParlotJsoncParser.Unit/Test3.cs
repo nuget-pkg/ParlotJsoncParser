@@ -37,6 +37,12 @@ public sealed class Test3
         eo = FromJson("-0xFFFFFFFFFFFFFFFFFFFFFFFF");
         Echo(eo, "▶eo");
         Assert.AreEqual(actual: ObjectToJson(eo), expected: "-79228162514264337593543950335");
+        eo = FromJson("79228162514264337593543950335");
+        Echo(eo, "▶eo");
+        Assert.AreEqual(actual: ObjectToJson(eo), expected: "79228162514264337593543950335");
+        eo = FromJson("-79228162514264337593543950335");
+        Echo(eo, "▶eo");
+        Assert.AreEqual(actual: ObjectToJson(eo), expected: "-79228162514264337593543950335");
     }
     [TestMethod]
     public void TestMethod2()
