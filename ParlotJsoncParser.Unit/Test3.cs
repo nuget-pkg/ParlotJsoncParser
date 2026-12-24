@@ -67,4 +67,28 @@ public sealed class Test3
         Echo(eo, "▶eo");
         Assert.AreEqual(actual: ObjectToJson(eo), expected: "-79228162514264337593543950335");
     }
+    [TestMethod]
+    public void TestMethod3()
+    {
+        Core.CoreObject eo = FromJson("0b111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111");
+        Echo(eo, "▶eo");
+        Assert.AreEqual(actual: ObjectToJson(eo), expected: "79228162514264337593543950335");
+        eo = FromJson("-0b111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111");
+        Echo(eo, "▶eo");
+        Assert.AreEqual(actual: ObjectToJson(eo), expected: "-79228162514264337593543950335");
+    }
+    [TestMethod]
+    public void TestMethod4()
+    {
+        Core.CoreObject eo = FromJson(@"
+            [
+              0xFFFFFFFFFFFFFFFFFFFFFFFF,
+              -0xFFFFFFFFFFFFFFFFFFFFFFFF,
+              0b111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111,
+              -0b111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+            ]
+            ");
+        Echo(eo, "▶eo");
+        Assert.AreEqual(actual: ObjectToJson(eo), expected: "[79228162514264337593543950335,-79228162514264337593543950335,79228162514264337593543950335,-79228162514264337593543950335]");
+    }
 }
