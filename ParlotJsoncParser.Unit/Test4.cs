@@ -70,6 +70,7 @@ public sealed class Test4
             ]
             """);
         Echo(eo, "▶eo");
+        Assert.AreEqual(actual: ObjectToJson(eo), expected: "[{\"a\":[],\"b\":[2,22,222],\"c\":{\"d\":3}},100,200]");
         var clone = eo.Clone();
         clone.Trim(maxDepth: 2, maxCount: 2);
         Echo(clone, "▶clone");
