@@ -38,5 +38,21 @@ public sealed class Test4
     [TestMethod]
     public void TestMethod2()
     {
+        Core.CoreObject eo = FromJson("""
+            {
+              "a": [],
+              "b": [0b10, 22, 222],
+              "c": { "d": 3 }
+            }
+            """);
+        Echo(eo, "▶eo");
+        var clone = eo.Clone();
+        clone.Trim(maxCount: 2);
+        Echo(clone, "▶clone");
+        Assert.AreEqual(actual: ObjectToJson(clone), expected: "{\"a\":[],\"b\":[2,22],\"c\":{\"d\":3}}");
+        clone = eo.Clone();
+        clone.Trim(maxDepth: 1);
+        Echo(clone, "▶clone");
+        Assert.AreEqual(actual: ObjectToJson(clone), expected: "{\"a\":[],\"b\":[],\"c\":{}}");
     }
 }
