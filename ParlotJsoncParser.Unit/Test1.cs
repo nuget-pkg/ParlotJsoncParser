@@ -15,6 +15,7 @@ public sealed class Test1
         //EasyObject eo = "helloワールド";
         //Echo(eo.ToJson(), "▶eo.ToJson()");
         // "hello\u30EF\u30FC\u30EB\u30C9"
+        Echo(GeminiSuperFullName(this), "▶GeminiSuperFullName()");
         var result = Global.ParlotJsoncParser.ParseJsonSequence(@"""hello\u30EF\u30FC\u30EB\u30C9""");
         Echo(result, "▶result");
         Assert.AreEqual(expected: "helloワールド", actual: result[0]);

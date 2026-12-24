@@ -17,6 +17,7 @@ public sealed class Test2
     [TestMethod]
     public void TestMethod1()
     {
+        Echo(GeminiSuperFullName(this), "▶GeminiSuperFullName()");
         Core.CoreObject eo = FromJson("0x1A");
         Echo(eo, "▶eo");
         Assert.AreEqual(actual: ObjectToJson(eo), expected: "26");

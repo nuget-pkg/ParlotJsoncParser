@@ -18,6 +18,7 @@ public sealed class Test3
     [TestMethod]
     public void TestMethod1()
     {
+        Echo(GeminiSuperFullName(this), "▶GeminiSuperFullName()");
         Echo(decimal.MaxValue, "▶decimal.MaxValue");
         //✅❝𝑪𝒉𝒆𝒄𝒌：▶decimal.MaxValue❞✅: 79228162514264337593543950335
         Echo(decimal.MinValue, "▶decimal.MinValue");
@@ -47,6 +48,7 @@ public sealed class Test3
     [TestMethod]
     public void TestMethod2()
     {
+        Echo(GeminiSuperFullName(this), "▶GeminiSuperFullName()");
         Core.CoreObject eo = FromJson("0b101");
         Echo(eo, "▶eo");
         Assert.AreEqual(actual: ObjectToJson(eo), expected: "5");
@@ -70,6 +72,7 @@ public sealed class Test3
     [TestMethod]
     public void TestMethod3()
     {
+        Echo(GeminiSuperFullName(this), "▶GeminiSuperFullName()");
         Core.CoreObject eo = FromJson("0b111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111");
         Echo(eo, "▶eo");
         Assert.AreEqual(actual: ObjectToJson(eo), expected: "79228162514264337593543950335");
@@ -80,6 +83,7 @@ public sealed class Test3
     [TestMethod]
     public void TestMethod4()
     {
+        Echo(GeminiSuperFullName(this), "▶GeminiSuperFullName()");
         Core.CoreObject eo = FromJson(@"
             [
               79228162514264337593543950335,

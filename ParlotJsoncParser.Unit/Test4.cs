@@ -18,6 +18,7 @@ public sealed class Test4
     [TestMethod]
     public void TestMethod1()
     {
+        Echo(GeminiSuperFullName(this), "▶GeminiSuperFullName()");
         Core.CoreObject eo = FromJson("""
             {
               "a": 1,
@@ -38,6 +39,7 @@ public sealed class Test4
     [TestMethod]
     public void TestMethod2()
     {
+        Echo(GeminiSuperFullName(this), "▶GeminiSuperFullName()");
         Core.CoreObject eo = FromJson("""
             {
               "a": [],
@@ -58,6 +60,7 @@ public sealed class Test4
     [TestMethod]
     public void TestMethod3()
     {
+        Echo(GeminiSuperFullName(this), "▶GeminiSuperFullName()");
         Core.CoreObject eo = FromJson("""
             [
               {
