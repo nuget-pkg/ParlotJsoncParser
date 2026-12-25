@@ -52,8 +52,8 @@
     <None Include=".\README.md" Pack="true" PackagePath="" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Parlot" Version="2.5.1" />
     <PackageReference Include="CommonJsonInterface" Version="2026.401.46.46" />
+	<PackageReference Include="Parlot" Version="2.5.1" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
     <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
