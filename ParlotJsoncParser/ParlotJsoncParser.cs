@@ -29,8 +29,8 @@ public static class ParlotJsoncParser
 
         // 1. 文字列（ダブルクオート・シングルクオート両対応）
         var jsonString = OneOf(
-            Terms.String(StringLiteralQuotes.Double),
-            Terms.String(StringLiteralQuotes.Single)
+            Terms.String(StringLiteralQuotes.Double, escapes: StringEscapes.JavaScript),
+            Terms.String(StringLiteralQuotes.Single, escapes: StringEscapes.JavaScript)
         ).Then(span => span.ToString());
 
         // 2. 16進数・2進数リテラル（符号 - / + 対応）

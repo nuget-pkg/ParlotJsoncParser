@@ -1,27 +1,22 @@
 namespace Global.Demo;
 using System;
 using System.Collections.Generic;
+using static Core.CoreObject;
 
 class Program1
 {
     static void Main()
     {
-        string jsoncText = @"
-          [
-            0b11,""xyz""
-          ]";
+        string jsoncText = """
+                           "https:\/\/jp.pornhub.com\/view_video.php?viewkey=6b253443761f0"
+                           """;
+        //string jsoncText = """
+        //                   "https://jp.pornhub.com/view_video.php?viewkey=6b253443761f0"
+        //                   """;
         try
         {
             var result = ParlotJsoncParser.ParseJson(jsoncText);
-
-            if (result is Dictionary<string, object?> dict)
-            {
-                if (dict.ContainsKey("name")) Console.WriteLine($"  Name: {dict["name"]}");
-            }
-            else if (result is List<object?> list)
-            {
-                Console.WriteLine($"  要素: {string.Join(", ", list)}");
-            }
+            Echo(result);
         }
         catch (Exception ex)
         {
