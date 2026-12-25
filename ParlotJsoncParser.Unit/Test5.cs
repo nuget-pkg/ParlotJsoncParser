@@ -18,4 +18,16 @@ public sealed class Test5
         Echo(eo["b"], "▶eo['b']");
         Assert.AreEqual(actual: ObjectToJson(eo["b"]), expected: @"456");
     }
+    [TestMethod]
+    public void TestMethod2()
+    {
+        // Json List Test
+        Echo(GeminiSuperFullName(this), "▶GeminiSuperFullName()");
+        var list = FromJsonList(@"{""a"":123},{""b"":456}");
+        Echo(list, "▶list");
+        Assert.AreEqual(actual: ObjectToJson(list), expected: "[{\"a\":123},{\"b\":456}]");
+        list = FromJsonList(@"{""a"":123}{""b"":456}");
+        Echo(list, "▶list");
+        Assert.AreEqual(actual: ObjectToJson(list), expected: "[{\"a\":123},{\"b\":456}]");
+    }
 }
